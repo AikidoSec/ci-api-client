@@ -31,6 +31,7 @@ export const outputDebug = (variable: any): void => {
 // Output an error message
 // Error output should not take into account the global "quiet" option
 export const outputError = (message: string, exitCode: number = 1): void => {
+
   program.error(message, {
     exitCode,
   });
@@ -57,9 +58,7 @@ export const outputHttpError = (axiosError: AxiosError): void => {
           );
         default:
           return outputError(
-            `${statusStr}: ${
-              axiosError.response.data ?? ''
-            } Please contact us if this problem persists.`
+            `${statusStr}: Please contact us if this problem persists.`
           );
       }
     }
