@@ -123,6 +123,7 @@ async function cli(
       outputJson({
         gate_passed: pollResult.gate_passed === true,
         issue_breakdown: pollResult.issue_breakdown,
+        diff_url: pollResult.diff_url,
       });
 
       if (pollResult.gate_passed !== true) {
@@ -412,7 +413,7 @@ export const cliSetup = (program: Command) =>
     )
     .option(
       '--json',
-      'Output the scan result as JSON (gate_passed and issue_breakdown)'
+      'Output the scan result as JSON (gate_passed, issue_breakdown and diff_url)'
     )
     .description('Run a release scan of an Aikido repo.')
     .action(cli);
